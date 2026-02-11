@@ -30,7 +30,6 @@ interface Props {
 export default function EducatorAvailability({
   availabilityData,
 }: Readonly<Props>) {
-  const { toast } = useToast();
 
   const [availability, setAvailability] = useState<AvailabilityState>({});
   const [checked, setChecked] = useState(false);
@@ -42,6 +41,7 @@ export default function EducatorAvailability({
   const [unavailableEndTime, setUnavailableEndTime] = useState("");
 
   const router = useRouter();
+  const { toast } = useToast();
 
   const handleCancel = () => {
     router.push("/educator/dashboard");
@@ -139,9 +139,12 @@ export default function EducatorAvailability({
 
   const buildDateTime = (date: Date, time: string) => {
     const [hours, minutes] = time.split(":");
-    const d = new Date(date);
-    d.setHours(Number(hours), Number(minutes), 0, 0);
-    return d.toISOString();
+
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, "0");
+    const dd = String(date.getDate()).padStart(2, "0");
+
+    return `${yyyy}-${mm}-${dd}T${hours}:${minutes}:00`;
   };
 
   const handleApplyUnavailability = async () => {
@@ -173,7 +176,7 @@ export default function EducatorAvailability({
 
     const newUnavailability: UnavailabilityDay = {
       dayOfWeek: getDayOfWeek(date),
-      unavailable_date_at: date.toISOString(),
+      unavailable_date_at: date.toLocaleDateString("en-CA"),
       unavailableWholeDay: !checked,
       startTime: checked
         ? buildDateTime(date, unavailableStartTime)

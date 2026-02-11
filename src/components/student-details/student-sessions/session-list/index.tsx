@@ -1,8 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, Clock, User, LucideAward } from "lucide-react";
-
 
 type UISession = {
   id: string;
@@ -33,7 +33,7 @@ export function SessionsList({ sessions }: Readonly<SessionsListProps>) {
 
   return (
     <>
-   {sessions?.map((session) => (
+      {sessions?.map((session) => (
         <Card key={session?.id} className="m-6">
           <CardContent className="p-6 ">
             <div className="flex items-start justify-between">
@@ -45,7 +45,9 @@ export function SessionsList({ sessions }: Readonly<SessionsListProps>) {
                     </h3>
                     <p className="text-muted-foreground flex items-center gap-2 mt-1">
                       <User className="w-4 h-4" />
-                      {session?.educatorName}  <LucideAward className="w-4 h-4" /> Specialization :{session?.specialization}
+                      {session?.educatorName}{" "}
+                      <LucideAward className="w-4 h-4" /> Specialization :
+                      {session?.specialization}
                     </p>
                   </div>
                 </div>
@@ -57,8 +59,7 @@ export function SessionsList({ sessions }: Readonly<SessionsListProps>) {
                   </span>
                   <span className="flex items-center gap-2">
                     <Clock className="w-4 h-4" />
-                    {session?.startTime} -  ({session?.duration}{" "}
-                    min)
+                    {session?.startTime} - ({session?.duration} min)
                   </span>
                 </div>
 
@@ -67,7 +68,14 @@ export function SessionsList({ sessions }: Readonly<SessionsListProps>) {
                 </p>
               </div>
 
-             
+              <div className="flex flex-col gap-2 ml-4">
+                <Button size="sm" variant="outline">
+                  View Notes
+                </Button>
+                <Button size="sm" variant="outline">
+                  Book Again
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>

@@ -4,10 +4,8 @@ import { BehaviorSubject } from 'rx';
 import { toast } from 'react-toastify';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { LOCAL_STORAGE_KEYS, SESSION_STATUS } from './constant';
-import { DEFAULT_PAGINATION } from './constant'
+import { LOCAL_STORAGE_KEYS, SESSION_STATUS ,DEFAULT_PAGINATION, UserTabKey} from './constant';
 import { UsersPaginationType } from '@/types/users'
-import { UserTabKey } from './constant'
 import Cookies from 'js-cookie';
 import { getPresignedUrlAction } from './graphql/auth/action';
 
@@ -23,9 +21,9 @@ export const isDialogOpen = new BehaviorSubject<any>({
 });
 
 export const generateUUID = () => {
-  let dt = new Date().getTime();
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-    const r = (dt + Math.random() * 16) % 16 | 0;
+  let dt = Date.now();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replaceAll(/[xy]/g, function (c) {
+    const r = Math.trunc((dt + Math.random() * 16) % 16);
     dt = Math.floor(dt / 16);
     if (c === 'x') {
       return r.toString(16);
@@ -37,7 +35,7 @@ export const generateUUID = () => {
 
 const ninetySeven = 97;
 export const indexToLetter = (index: number) =>
-  String.fromCharCode(ninetySeven + index);
+  String.fromCodePoint(ninetySeven + index);
 
 export function generateUniqueId(prefix = 'id') {
   // Generate a random number and convert it to a base36 string
@@ -90,7 +88,7 @@ export const debounce = <T extends (...args: any[]) => any>(
 };
 
 export const formatPhoneNumber = (value: string) => {
-  const phoneNumber = value.replace(/\D/g, '');
+  const phoneNumber = value.replaceAll(/\D/g, '');
   if (phoneNumber.length <= 3) {
     return phoneNumber;
   } else if (phoneNumber.length <= 6) {
@@ -107,7 +105,7 @@ export const phoneValidationRule = {
   rule: (val: any) => {
     if (!val) return false;
     // Remove all non-digit characters for validation
-    const digits = val.replace(/\D/g, '');
+    const digits = val.replaceAll(/\D/g, '');
     // Must be exactly 10 digits
     return digits.length === 10;
   }
@@ -124,14 +122,14 @@ export async function downloadFromUrl(url: string, options: DownloadOptions = {}
     const response = await fetch(url);
     if (!response.ok) throw new Error('Failed to fetch file');
     const blob = await response.blob();
-    const objectUrl = window.URL.createObjectURL(blob);
+    const objectUrl = globalThis.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = objectUrl;
     if (filename) link.download = filename;
     document.body.appendChild(link);
     link.click();
     link.remove();
-    window.URL.revokeObjectURL(objectUrl);
+    globalThis.URL.revokeObjectURL(objectUrl);
   } catch (_) {
     if (openInNewTabOnFail) {
       window.open(url, '_blank', 'noopener,noreferrer');
@@ -211,7 +209,7 @@ export function isDateDisabled(date: Date, availableWeekdays: string[]): boolean
 }
 
 export function buildSafeFilename(baseName: string, extension?: string): string {
-  const safeBase = (baseName || 'resource').trim().replace(/[^a-zA-Z0-9-_. ]/g, '_');
+  const safeBase = (baseName || 'resource').trim().replaceAll(/[^a-zA-Z0-9-_. ]/g, '_');
   if (!extension) return safeBase;
   return `${safeBase}.${extension}`;
 }
@@ -267,7 +265,7 @@ export function generateUploadsFileName(file: File): string {
   const random = Math.random().toString(36).substring(2, 8);
   const baseName = file.name
     .replace(/\.[^/.]+$/, '') // Remove extension
-    .replace(/[^a-zA-Z0-9-_]/g, '_') // Replace special chars
+    .replaceAll(/[^a-zA-Z0-9-_]/g, '_') // Replace special chars
     .substring(0, 30); // Limit length
   return `uploads/${baseName}_${timestamp}_${random}.${extension}`;
 }
@@ -449,9 +447,9 @@ export function formatLocalYYYYMMDD(date: Date): string {
 // Convert a 12-hour time like "9:30am" to 24h dotted format "09.30"
 export function format12HourToHHDot(time: string): string {
   if (!time) return '';
-  const match = time.match(/^(\d{1,2}):(\d{2})\s?(am|pm)$/i);
+  const match = RegExp(/^(\d{1,2}):(\d{2})\s?(am|pm)$/i).exec(time);
   if (!match) return '';
-  let hours = parseInt(match[1], 10);
+  let hours = Number.parseInt(match[1], 10);
   const minutes = match[2];
   const period = match[3].toLowerCase();
   if (period === 'pm' && hours !== 12) hours += 12;
@@ -474,7 +472,7 @@ export const parsedInput = (input: string): Record<string, number> => {
   }
 
   try {
-    const validJsonString = input.replace(/(\d+):/g, '"$1":');
+    const validJsonString = input.replaceAll(/(\d+):/g, '"$1":');
     return JSON.parse(validJsonString);
   } catch (error) {
     console.error('Error parsing session amount:', error);

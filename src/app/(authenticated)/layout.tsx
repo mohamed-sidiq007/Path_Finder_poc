@@ -24,9 +24,7 @@ if (userCookie) {
   return (
     <>
       <Header users={users} />
-      {/* <main className="min-h-screen bg-background"> */}
       {children}
-      {/* </main> */}
     </>
   );
 }

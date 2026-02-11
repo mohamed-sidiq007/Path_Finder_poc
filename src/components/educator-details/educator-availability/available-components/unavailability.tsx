@@ -55,8 +55,9 @@ export function UnavailabilityCard({
             disabled={isPastDate}
             modifiers={{
               unavailable: unavailableDates,
-              today,
-              past: isPastDate,
+            }}
+            modifiersClassNames={{
+              unavailable: "bg-yellow-700 text-black m-0.5",
             }}
           />
         </div>
@@ -86,16 +87,16 @@ export function UnavailabilityCard({
             </div>
           </div>
 
-          {checked && (
+          {/* Only show time inputs if toggle is ON */}
+          {checked &&  (
             <div className="flex gap-4 p-4">
               <div>
                 <Label>Start time</Label>
                 <Input
                   type="time"
                   value={unavailableStartTime}
-                  onChange={(e) =>
-                    setUnavailableStartTime(e.target.value)
-                  }
+                  onChange={(e) => setUnavailableStartTime(e.target.value)}
+                  className="text-white [&::-webkit-calendar-picker-indicator]:invert"
                 />
               </div>
 
@@ -104,9 +105,8 @@ export function UnavailabilityCard({
                 <Input
                   type="time"
                   value={unavailableEndTime}
-                  onChange={(e) =>
-                    setUnavailableEndTime(e.target.value)
-                  }
+                  onChange={(e) => setUnavailableEndTime(e.target.value)}
+                  className="text-white [&::-webkit-calendar-picker-indicator]:invert"
                 />
               </div>
             </div>

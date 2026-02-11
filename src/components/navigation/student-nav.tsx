@@ -32,7 +32,6 @@ import NotifyPage from "./notification/notify";
 
 type StudentNavProps = Readonly<{
   users: User | null;
-  tokenBalance: number;
 }>;
 export function StudentNav({ users }: StudentNavProps) {
   const [mounted, setMounted] = useState(false);
@@ -97,9 +96,7 @@ export function StudentNav({ users }: StudentNavProps) {
           {/* Right */}
           <div className="flex items-center gap-2">
             <NotifyPage />
-
-     
-
+            
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button

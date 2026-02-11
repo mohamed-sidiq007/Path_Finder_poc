@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from "react";
@@ -82,7 +81,10 @@ export default function StudentSessions({
 
   return (
     <div className="container mx-auto py-8 space-y-6">
-      <PageHeader title="My Sessions" description="Manage your sessions" />
+      <div className="flex items-center justify-between">
+        <PageHeader title="My Sessions" description="Manage your sessions" />
+        <Button>Book New Session</Button>
+      </div>
 
       <Tabs
         value={activeTab}
@@ -101,7 +103,6 @@ export default function StudentSessions({
           </TabsTrigger>
           <TabsTrigger value="EXPIRED">Expired ({counts?.EXPIRED})</TabsTrigger>
         </TabsList>
-        
         <TabsContent value={activeTab}>
           <SessionsList sessions={uiSessions} />
 

@@ -28,14 +28,10 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={`font-sans antialiased`}>
         <NextTopLoader />
-        {/* <Layout> */}
-        {/* <AuthProvider> */}
           <ReduxProvider>
               {children}
             </ReduxProvider>
-        {/* </AuthProvider> */}
         <Toaster />
-        {/* </Layout> */}
         <Analytics />
       </body>
     </html>
